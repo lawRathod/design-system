@@ -1,0 +1,87 @@
+# Publish a GitHub release (tag v1.2.3) and this ships it:
+# npm first, then every app in projs/, then the submodule pointers here.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+concurrency: release
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing, so there is no npm token to store
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Read the version from the tag
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag must look like v1.2.3, got: $TAG"
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run test
+      - run: bun run build
+      - run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+      - name: Publish, unless this version is already on npm
+        run: |
+          if npm view "prats-ui@$VERSION" version 2>/dev/null | grep -qx "$VERSION"; then
+            echo "prats-ui@$VERSION is already published"
+          else
+            npm publish --access public --tag "$DIST_TAG"
+          fi
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+
+  update-apps:
+    needs: publish
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.publish.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          submodules: true
+          # Fine-grained token with Contents: write on this repo and each app.
+          token: ${{ secrets.APPS_TOKEN }}
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Update, build and push each app
+        id: apps
+        continue-on-error: true
+        run: scripts/update-apps.sh "$VERSION" --push
+      - name: Record the new version and submodule commits
+        run: |
+          sed -i "s/^  \"version\": .*/  \"version\": \"$VERSION\",/" package.json
+          git add package.json projs
+          git diff --cached --quiet || git commit --message "chore: release $VERSION"
+          git push origin main
+      - name: Report apps that didn't update
+        if: steps.apps.outcome == 'failure'
+        run: exit 1

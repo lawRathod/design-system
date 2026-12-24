@@ -1,0 +1,175 @@
+/* Panel: the one bordered container. Don't nest them. */
+.pr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pr-space-4);
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-lg);
+  background: var(--pr-raised);
+}
+
+/* Figure: caption (with optional action) above an image, canvas or video */
+.pr-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pr-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.pr-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pr-space-2);
+  min-height: var(--pr-control-sm);
+  font-size: var(--pr-text-sm);
+  font-weight: 500;
+}
+
+/* The checkerboard shows through wherever the output is transparent. */
+.pr-media {
+  width: 100%;
+  max-height: 26rem;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius);
+  object-fit: contain;
+  background: repeating-conic-gradient(var(--pr-sunken) 0% 25%, var(--pr-raised) 0% 50%) 50% / 20px 20px;
+}
+
+.pr-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-lg);
+  background: var(--pr-raised);
+}
+
+.pr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pr-text-sm);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pr-table :is(th, td) {
+  padding: 0.625rem 0.875rem;
+}
+
+.pr-table thead th {
+  color: var(--pr-text-muted);
+  font-weight: 500;
+}
+
+.pr-table tbody :is(th, td) {
+  border-top: 1px solid var(--pr-border);
+}
+
+.pr-table tbody th {
+  font-weight: 500;
+}
+
+.pr-table .pr-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Meta: small facts in a row (size, timing, license) */
+.pr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* List: term and description rows between hairlines */
+.pr-list {
+  margin: 0;
+  border-top: 1px solid var(--pr-border);
+}
+
+.pr-list > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--pr-border);
+  font-size: var(--pr-text-sm);
+}
+
+.pr-list dt {
+  font-weight: 500;
+}
+
+.pr-list dd {
+  margin: 0;
+  color: var(--pr-text-soft);
+}
+
+@media (max-width: 40rem) {
+  .pr-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Dialog: native <dialog>, opened with showModal() or commandfor */
+.pr-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-lg);
+  background: var(--pr-raised);
+  color: var(--pr-text);
+  box-shadow: var(--pr-shadow);
+}
+
+.pr-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.pr-dialog p {
+  margin-top: var(--pr-space-2);
+  color: var(--pr-text-soft);
+  font-size: var(--pr-text-sm);
+}
+
+.pr-dialog form,
+.pr-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pr-space-2);
+  margin-top: var(--pr-space-5);
+}
+
+/* Tooltip: a visual extra. The control still needs its own aria-label. */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 20;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--pr-radius-sm);
+  background: var(--pr-text);
+  color: var(--pr-bg);
+  font: 500 var(--pr-text-xs) / 1.4 var(--pr-font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity var(--pr-duration) var(--pr-ease);
+  pointer-events: none;
+}
+
+[data-tooltip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  visibility: visible;
+}

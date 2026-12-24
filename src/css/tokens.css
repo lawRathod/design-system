@@ -1,0 +1,60 @@
+/* The single source of truth. Edit here, or live in the site (`bun run dev`).
+   Values start from prats.page, so apps and the main site look related.
+   light-dark() follows the OS until <html data-theme="light|dark"> overrides it. */
+:root {
+  color-scheme: light dark;
+
+  /* Color */
+  --pr-bg: light-dark(#ffffff, #0a0a0b);
+  --pr-surface: light-dark(#fafafa, #111113);
+  --pr-raised: light-dark(#ffffff, #17171a);
+  --pr-sunken: light-dark(#f4f4f5, #1b1b1e);
+  --pr-border: light-dark(#e7e7e7, #26262a);
+  --pr-border-strong: light-dark(#d0d0d0, #3d3d43);
+  --pr-text: light-dark(#0a0a0a, #ededed);
+  --pr-text-soft: light-dark(#404040, #b4b4b4);
+  --pr-text-muted: light-dark(#6b6b6b, #8f8f95);
+  --pr-accent: light-dark(#2563eb, #7db2ff);
+  --pr-success: light-dark(#157a3a, #4ade80);
+  --pr-warning: light-dark(#955408, #fbbf24);
+  --pr-danger: light-dark(#c81e1e, #f98080);
+
+  /* Type */
+  --pr-font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --pr-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --pr-text-xs: 0.75rem;
+  --pr-text-sm: 0.875rem;
+  --pr-text-base: 1rem;
+  --pr-text-lg: 1.1875rem;
+  --pr-text-xl: 1.5rem;
+  --pr-text-display: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+
+  /* Shape */
+  --pr-radius-sm: 6px;
+  --pr-radius: 8px;
+  --pr-radius-lg: 12px;
+  --pr-control: 2.5rem;
+  --pr-control-sm: 2rem;
+  --pr-width: 64rem;
+  --pr-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+
+  /* Space */
+  --pr-space-1: 0.25rem;
+  --pr-space-2: 0.5rem;
+  --pr-space-3: 0.75rem;
+  --pr-space-4: 1rem;
+  --pr-space-5: 1.5rem;
+  --pr-space-6: 2.5rem;
+
+  /* Motion */
+  --pr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pr-duration: 180ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}

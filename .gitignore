@@ -1,1 +1,4 @@
 /.agents/skills
+node_modules
+dist
+site-dist

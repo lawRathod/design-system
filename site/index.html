@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tokens and components shared by the small apps on prats.page.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='9' y='3' width='14' height='26' fill='%232563eb'/></svg>">
+    <title>prats-ui design system</title>
+    <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  </head>
+  <body>
+    <pr-header name="prats-ui">
+      <a class="pr-link" href="https://github.com/lawRathod/design-system">GitHub</a>
+    </pr-header>
+    <div class="layout">
+      <nav class="nav" aria-label="Components">
+        <input class="pr-input" id="filter" type="search" placeholder="Filter components" aria-label="Filter components">
+        <div id="nav"></div>
+      </nav>
+      <main id="main"></main>
+      <aside class="tokens" aria-label="Tokens">
+        <div class="tokens__head">
+          <h2>Tokens</h2>
+          <span id="edited" class="pr-hint" role="status"></span>
+        </div>
+        <div id="tokens"></div>
+        <div class="tokens__actions">
+          <button class="pr-button pr-button--primary pr-button--sm" id="save" disabled>Save to tokens.css</button>
+          <button class="pr-button pr-button--ghost pr-button--sm" id="reset" disabled>Reset</button>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
