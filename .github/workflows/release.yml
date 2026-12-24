@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # npm trusted publishing, so there is no npm token to store
+      id-token: write # for npm trusted publishing
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -53,6 +53,9 @@ jobs:
           fi
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          # Only for the first release: trusted publishing can't create a new package.
+          # Once a trusted publisher is set up, npm uses that and this secret can go.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
 
   update-apps:
