@@ -1,0 +1,6 @@
+[submodule "projs/bgrem"]
+	path = projs/bgrem
+	url = git@github.com:lawRathod/bgrem.git
+[submodule "projs/funnel"]
+	path = projs/funnel
+	url = git@github.com:lawRathod/funnel.git
