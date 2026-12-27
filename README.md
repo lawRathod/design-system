@@ -64,7 +64,6 @@ The [release workflow](.github/workflows/release.yml) then publishes to npm, upd
 
 ### One-time setup
 
-1. Create a [granular npm token](https://docs.npmjs.com/creating-and-viewing-access-tokens) with **Bypass two-factor authentication** checked and **Read and write (publish and stage)** on **All packages**. Give it a short expiry and save it here as the `NPM_TOKEN` Actions secret. It is only for the first release, because npm accepts a trusted publisher only for a package that exists.
-2. Create a fine-grained GitHub token with **Contents: read and write** on `design-system`, `bgrem` and `funnel`. Save it here as the `APPS_TOKEN` Actions secret.
+1. On npmjs.com, open the `prats-ui` package settings and add a trusted publisher: GitHub Actions, `lawRathod/design-system`, workflow `release.yml`, no environment, with `npm publish` allowed. It expires unless a release publishes through it within 2 days.
+2. Create a fine-grained GitHub token with **Contents: read and write** on `design-system`, `bgrem` and `funnel`. Save it here as the `APPS_TOKEN` Actions secret, and renew it when it expires.
 3. In the repo's Pages settings, set the source to **GitHub Actions**.
-4. Just before the second release, open the package settings on npmjs.com and add a trusted publisher: GitHub Actions, `lawRathod/design-system`, workflow `release.yml`, with `npm publish` allowed. It expires unless a release publishes through it within 2 days. Once that release works, delete `NPM_TOKEN` here and on npm.
