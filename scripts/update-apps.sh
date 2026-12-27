@@ -18,11 +18,11 @@ update() {
   fi
   git fetch --quiet origin main && git switch --quiet main && git merge --quiet --ff-only origin/main || return 1
 
-  # A fresh release can take a moment to reach every npm mirror.
+  # A fresh release can take a few minutes to show up on npm.
   local added=""
-  for _ in 1 2 3 4 5 6; do
-    if bun add "prats-ui@^$version"; then added=1; break; fi
-    sleep 10
+  for _ in {1..20}; do
+    if bun add --no-cache "prats-ui@^$version"; then added=1; break; fi
+    sleep 15
   done
   if [ -z "$added" ] || ! bun run build; then
     git checkout --quiet -- .
